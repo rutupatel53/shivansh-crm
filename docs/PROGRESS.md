@@ -122,3 +122,8 @@ Reviewed AGENTS.md, sales plan, package manifest, existing qualification and key
 ## Sales intelligence — configuration persistence increment
 
 Added transactional server-only configuration writes (cd262a73311190e572229c55b2841a2cf75eaec5), rechecking active company/admin membership, revisions and workspace-local competitor references with audit metadata. API/UI callers pending. Added candidate fingerprint (a194af2d7d330c7f1cf3dd6632c4f3c85c05ba06) and three unit cases (02c77cecbb76a4b1eeed89c9a5debc86c49b4b5d). Fingerprint is not yet a transactional claim; identical comments sharing a URL may collide and stable provider IDs are needed. Git checkout failed DNS resolution again; lint, typecheck, unit, emulator and build not run. No paid requests or live actions. Next: authorized configuration reads/API and emulator coverage; transactional ingestion identity. Obtain working checkout or CI runner before release.
+
+## Sales intelligence — authorized configuration API
+
+Added administrator-only transactional configuration reads (fcff7758ba8704f942b4a743b0c6f1a621142b77), capped at 100 per collection with truncation indicator, and GET/POST route using existing workspace identity, origin protection and bounded JSON reader (2ef65eaa9a43cfd79283115f9f2f88c4536c7fbf). Three mocked route tests added (359c59421a6f6e161e4f1d2c3334d2025e36eaff). These are not emulator authorization tests. Direct checkout still fails DNS; installed Next.js guides unavailable, route follows existing companies route convention. Lint, typecheck, unit, emulator and build not run locally. CI runs: []
+No paid requests or live actions. Next: verify CI, add emulator coverage and pagination, transactional ingestion identity and UI parity.
