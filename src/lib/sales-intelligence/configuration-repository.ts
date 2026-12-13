@@ -44,3 +44,21 @@ export async function saveSalesConfiguration(context: CrmContext, input: unknown
     return { id: ref.id, revision };
   });
 }
+
+export async function listSalesConfiguration(context: CrmContext) {
+  return context.db.runTransaction(async tx => {
+    await authorize(tx, context);
+    const competitors = await tx.get(context.root.collection("salesCompetitors").orderBy("__name__").limit(101));
+    const campaigns = await tx.get(context.root.collection("salesCampaigns").orderBy("__name__").limit(101));
+    const revision = z.number().int().positive();
+    return {
+      competitors: competitors.docs.slice(0, 100).map(doc => ({
+        ...Competitor.parse(doc.data()), id: doc.id, revision: revision.parse(doc.get("revision"))
+      })),
+      campaigns: campaigns.docs.slice(0, 100).map(doc => ({
+        ...Campaign.parse(doc.data()), id: doc.id, revision: revision.parse(doc.get("revision"))
+      })),
+      truncated: competitors.size > 100 || campaigns.size > 100
+    };
+  });
+}
