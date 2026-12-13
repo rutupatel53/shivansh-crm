@@ -113,3 +113,8 @@ The owner confirmed Meta portfolio ownership of the Embro professional account a
 ## Phase 3A.1 controlled activation
 
 Embro passed live credential, routing, HTTPS and worker preflight. One owner-approved CRM reply reached the existing tester and appeared once in the Embro Inbox, with no matching Blanks outbox record. Sending is paused again. The owner approved a bounded history page. Meta transport timed out, leaving a retry checkpoint and zero imports. The owner selected the Reel for the comments test. The test is waiting for Meta media ownership and webhook subscription verification. The final static, unit, rules, browser and production build regressions passed. Blanks authorization and the remaining acceptance gates are covered in the [activation report](PHASE_3A_1_LIVE_ACTIVATION_REPORT.md).
+
+
+## Sales intelligence — 13 December 2026
+
+Reviewed AGENTS.md, sales plan, package manifest, existing qualification and keyword modules and recent rutu commits. Added bounded competitor/campaign contracts and pure keyword prefilter (ac1634643f73f7a366da4453cbfa70121f2c9ad2), plus five synthetic test cases (695463738fa3de83d28e8c95f8d0b878b2ee048a). No network discovery or persistence is implemented by these contracts. No live actions or paid requests made. Workspace authorization must be enforced by the future repository/API layer. Node 22.16.0 and npm 10.9.2 available, but git ls-remote failed DNS resolution for github.com in the execution container; GitHub connector writes succeeded. Lint, typecheck, unit tests, emulator integration and production build not run; no pass claimed. Next: inspect workspace repository conventions, implement authorized persistence and deduplication, and obtain CI/runtime verification.
